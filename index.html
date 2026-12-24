@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Cut — AI Reels 全自動製片技能組</title>
+  <meta name="description" content="由搜集資料寫稿、AI 全自動剪接與 Remotion 動態視覺，到一句指令自動上傳 Instagram 並啟動留言關鍵字私訊轉化。你只需對鏡頭講 60 秒，其餘交給 Auto Cut。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Studio Background Grid + Recessed Ceiling Strip & 3 Warm Spotlights (Top-Left, Top-Center, Top-Right) -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="studio-lights" aria-hidden="true">
+    <div class="ceiling-led-strip"></div>
+    <div class="spotlight spot-left">
+      <span class="spot-bulb"></span>
+      <span class="spot-cone"></span>
+    </div>
+    <div class="spotlight spot-center">
+      <span class="spot-bulb"></span>
+      <span class="spot-cone"></span>
+    </div>
+    <div class="spotlight spot-right">
+      <span class="spot-bulb"></span>
+      <span class="spot-cone"></span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9.5 8.5L16 12L9.5 15.5V8.5Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">AUTO CUT</span>
+        <span class="brand-badge">SKILLS SUITE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#workflow">製片全流程</a>
+        <a href="#simulator">一句指令模擬</a>
+        <a href="#skills">核心 Skills</a>
+        <a href="#standards">品管標準</a>
+        <a href="#compare">效率對比</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#simulator" class="btn btn-sm btn-primary">體驗指令流</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="開啟選單" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#workflow">製片全流程</a>
+      <a href="#simulator">一句指令模擬</a>
+      <a href="#skills">核心 Skills</a>
+      <a href="#standards">品管標準</a>
+      <a href="#compare">效率對比</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Cinema Scroll-Zoom Stage: Centered Hero over Live AI Multi-Cursor Editor -> Zooms into Wavy 4-Step Pipeline -->
+    <section class="cinema-stage" id="cinemaStage" aria-label="Auto Cut 首屏與製片流程">
+      <div class="cinema-sticky">
+
+        <!-- Layer 0 (First Screen Background -> Zooms Inward on Scroll): Live AI Multi-Cursor Video Editing Canvas -->
+        <div class="ai-editor-bg" id="aiEditorBg" aria-hidden="true">
+          <div class="nle-shell">
+            <!-- Top NLE Toolbar -->
+            <div class="nle-topbar">
+              <div class="nle-brand-dots"><span></span><span></span><span></span></div>
+              <div class="nle-project-name">AUTO_CUT_PROJECT · 1080×1920 · 60FPS · REMOTION TIMELINE</div>
+              <div class="nle-status-pills">
+                <span>AI AGENTS: 10 ACTIVE</span>
+                <span>−14.0 LUFS</span>
+              </div>
+            </div>
+
+            <!-- Middle Workspace: Asset Bin | 9:16 Preview Canvas | AI Inspector -->
+            <div class="nle-middle">
+              <!-- Left Panel: Media & Skills Queue -->
+              <div class="nle-panel nle-left">
+                <div class="nle-panel-title">MEDIA &amp; SKILLS</div>
+                <div class="nle-clip-item active"><span>RAW</span> talking_head_1080p.mp4</div>
+                <div class="nle-clip-item"><span>RVM</span> studio_bg_alpha.mkv</div>
+                <div class="nle-clip-item active"><span>FX</span> Kit2_Headline.tsx</div>
+                <div class="nle-clip-item"><span>CAP</span> BoxCaption_yue.json</div>
+                <div class="nle-clip-item"><span>SFX</span> QTRP_riser_hit.wav</div>
+              </div>
+
+              <!-- Center Panel: 9:16 Reels Preview Viewport -->
+              <div class="nle-panel nle-preview">
+                <div class="nle-canvas-916">
+                  <div class="nle-safe-guides"></div>
+                  <div class="nle-preview-tag">9:16 · 60FPS</div>
+                  <div class="nle-preview-title">
+                    <span class="nle-bar-lg"></span>
+                    <span class="nle-bar-sm"></span>
+                  </div>
+                  <div class="nle-preview-figure">
+                    <span class="nle-cutout-ring"></span>
+                  </div>
+                  <div class="nle-preview-caption">呢條片<span>一刀都冇</span>自己剪</div>
+                </div>
+              </div>
+
+              <!-- Right Panel: Live AI Parameters -->
+              <div class="nle-panel nle-right">
+                <div class="nle-panel-title">AI INSPECTOR</div>
+                <div class="nle-param">
+                  <div class="nle-param-row"><span>PACE SPEED</span><span>1.15×</span></div>
+                  <div class="nle-slider"><i style="width: 72%"></i></div>
+                </div>
+                <div class="nle-param">
+                  <div class="nle-param-row"><span>RVM GPU MATTE</span><span>99.4%</span></div>
+                  <div class="nle-slider"><i style="width: 94%"></i></div>
+                </div>
+                <div class="nle-param">
+                  <div class="nle-param-row"><span>COLOR GRADE</span><span>+0.50</span></div>
+                  <div class="nle-slider"><i style="width: 60%"></i></div>
+                </div>
+                <div class="nle-param">
+                  <div class="nle-param-row"><span>MASTER LUFS</span><span>−14.0</span></div>
+                  <div class="nle-meter">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Multi-Track Video Timeline -->
+            <div class="nle-timeline">
+              <div class="nle-ruler">
+                <span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span><span>00:40</span><span>00:50</span><span>01:00</span>
+              </div>
+              <div class="nle-playhead"></div>
+
+              <div class="nle-track">
+                <span class="nle-track-name">V3 · FX</span>
+                <div class="nle-track-lane">
+                  <div class="nle-seg seg-accent seg-anim-1" style="left: 4%; width: 22%;">Remotion Hook</div>
+                  <div class="nle-seg seg-light" style="left: 30%; width: 18%;">Web Zoom 2×</div>
+                  <div class="nle-seg seg-accent seg-anim-2" style="left: 53%; width: 24%;">Custom Kit2</div>
+                  <div class="nle-seg seg-light" style="left: 81%; width: 15%;">CTA Card</div>
+                </div>
+              </div>
+
+              <div class="nle-track">
+                <span class="nle-track-name">V2 · CAP</span>
+                <div class="nle-track-lane">
+                  <div class="nle-seg seg-light" style="left: 2%; width: 11%;"></div>
+                  <div class="nle-seg seg-accent" style="left: 15%; width: 13%;"></div>
+                  <div class="nle-seg seg-light" style="left: 30%; width: 14%;"></div>
+                  <div class="nle-seg seg-accent seg-anim-3" style="left: 46%; width: 12%;"></div>
+                  <div class="nle-seg seg-light" style="left: 60%; width: 15%;"></div>
+                  <div class="nle-seg seg-accent" style="left: 77%; width: 18%;"></div>
+                </div>
+              </div>
+
+              <div class="nle-track">
+                <span class="nle-track-name">V1 · CUT</span>
+                <div class="nle-track-lane">
+                  <div class="nle-seg seg-clip" style="left: 1%; width: 28%;">Talk_01 (Trimmed)</div>
+                  <div class="nle-seg seg-clip seg-trim" style="left: 31%; width: 32%;">Talk_02 (RVM Studio)</div>
+                  <div class="nle-seg seg-clip" style="left: 65%; width: 32%;">Talk_03 (60fps)</div>
+                </div>
+              </div>
+
+              <div class="nle-track">
+                <span class="nle-track-name">A1 · VOX</span>
+                <div class="nle-track-lane nle-wave-lane">
+                  <div class="nle-wave-bars"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10 Autonomous AI Mouse Cursors Rapidly Editing the Video -->
+            <div class="ai-cursor cursor-1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 剪口</span>
+              <span class="cursor-ripple"></span>
+            </div>
+
+            <div class="ai-cursor cursor-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 動畫</span>
+              <span class="cursor-ripple"></span>
+            </div>
+
+            <div class="ai-cursor cursor-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 去背</span>
+              <span class="cursor-ripple"></span>
+            </div>
+
+            <div class="ai-cursor cursor-4">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 字幕</span>
+              <span class="cursor-ripple"></span>
+            </div>
+
+            <div class="ai-cursor cursor-5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 混音</span>
+              <span class="cursor-ripple"></span>
+            </div>
+
+            <div class="ai-cursor cursor-6">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 調色</span>
+              <span class="cursor-ripple"></span>
+            </div>
+
+            <div class="ai-cursor cursor-7">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 音效</span>
+              <span class="cursor-ripple"></span>
+            </div>
+
+            <div class="ai-cursor cursor-8">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 封面</span>
+              <span class="cursor-ripple"></span>
+            </div>
+
+            <div class="ai-cursor cursor-9">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 審片</span>
+              <span class="cursor-ripple"></span>
+            </div>
+
+            <div class="ai-cursor cursor-10">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L19 11.5L12.5 13.5L9.5 20.5L4 3Z" fill="currentColor" stroke="#131A24" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+              <span class="cursor-tag">AI · 排程</span>
+              <span class="cursor-ripple"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 1 (Revealed After Diving Through the AI Editor -> Zooms Into Full Focus) -->
+        <div class="film-bg-layer" id="filmBgLayer">
+          <div class="film-stage-head" id="filmStageHead">
+            <span class="section-kicker">4-STEP PRODUCTION PIPELINE</span>
+            <h2>點擊任意步驟，檢視完整製片細節</h2>
+          </div>
+
+          <!-- Unrolled Wavy Strip emerging from a 35mm Canister on the Left -->
+          <div class="film-assembly" id="workflow">
+            <!-- Left: 35mm Roll / Canister Body -->
+            <div class="film-canister" aria-hidden="true">
+              <div class="canister-spool"></div>
+              <div class="canister-cap canister-cap-top"></div>
+              <div class="canister-body">
+                <div class="canister-label">
+                  <span class="canister-brand">AUTO CUT</span>
+                  <span class="canister-spec">35MM</span>
+                  <span class="canister-iso">ISO 60FPS</span>
+                </div>
+                <div class="canister-velvet-lip"></div>
+              </div>
+              <div class="canister-cap canister-cap-bottom"></div>
+            </div>
+
+            <!-- Right: Wavy Unrolled Ribbon + 4 Sequential Clickable Frames -->
+            <div class="wavy-filmstrip" role="list" aria-label="製片四個步驟">
+              <!-- Mathematically Symmetrical Smooth S-Wave SVG (viewBox 1120x420) -->
+              <svg class="wavy-film-svg" viewBox="0 0 1120 420" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="filmRibbonFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0d121a" stop-opacity="0.98"/>
+                    <stop offset="50%" stop-color="#141c27" stop-opacity="0.96"/>
+                    <stop offset="100%" stop-color="#0e141d" stop-opacity="0.98"/>
+                  </linearGradient>
+                  <linearGradient id="filmEdgeGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#F2B45B" stop-opacity="0.72"/>
+                    <stop offset="35%" stop-color="#F4F2ED" stop-opacity="0.32"/>
+                    <stop offset="70%" stop-color="#F2B45B" stop-opacity="0.62"/>
+                    <stop offset="100%" stop-color="#F4F2ED" stop-opacity="0.3"/>
+                  </linearGradient>
+                </defs>
+                <!-- Smooth S-Wave Outer Strip Body -->
+                <path
+                  d="M 0,44 Q 280,14 560,44 T 1120,44 L 1120,376 Q 840,406 560,376 T 0,376 Z"
+                  fill="url(#filmRibbonFill)"
+                  stroke="url(#filmEdgeGlow)"
+                  stroke-width="2"
+                />
+                <!-- Curved Top Sprocket Perforations -->
+                <path
+                  d="M 22,62 Q 280,32 560,62 T 1098,62"
+                  fill="none"
+                  stroke="#F2B45B"
+                  stroke-opacity="0.52"
+                  stroke-width="10"
+                  stroke-dasharray="15 14"
+                  stroke-linecap="butt"
+                />
+                <!-- Curved Bottom Sprocket Perforations -->
+                <path
+                  d="M 22,358 Q 280,328 560,358 T 1098,358"
+                  fill="none"
+                  stroke="#F2B45B"
+                  stroke-opacity="0.52"
+                  stroke-width="10"
+                  stroke-dasharray="15 14"
+                  stroke-linecap="butt"
+                />
+              </svg>
+
+              <!-- 4 Sequential Film Frames Flowing Along the Wave -->
+              <div class="film-frames-grid">
+                <button class="film-frame wave-1" type="button" role="listitem" data-stage="0">
+                  <div class="frame-top">
+                    <span class="frame-code">01A · STEP 01</span>
+                    <span class="mono-chip">reels-script-set</span>
+                  </div>
+                  <div class="frame-visual">
+                    <span class="frame-num-bg" aria-hidden="true">01</span>
+                    <div class="frame-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 6H20M4 12H15M4 18H11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.8"/>
+                      </svg>
+                    </div>
+                    <h3 class="frame-title">搜集資料與高流量寫稿</h3>
+                    <p class="frame-summary">鎖定近 14–30 日新訊，套用爆片公式與盲聽審稿，一次交出三份可開拍講稿。</p>
+                  </div>
+                  <div class="frame-bottom">
+                    <span class="frame-cmd">指令：「出片」</span>
+                    <span class="frame-cta">查看詳情 →</span>
+                  </div>
+                </button>
+
+                <button class="film-frame wave-2" type="button" role="listitem" data-stage="1">
+                  <div class="frame-top">
+                    <span class="frame-code">02A · STEP 02</span>
+                    <span class="mono-chip">RAW 1080p</span>
+                  </div>
+                  <div class="frame-visual">
+                    <span class="frame-num-bg" aria-hidden="true">02</span>
+                    <div class="frame-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M16 10L21 7.5V16.5L16 14V10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <h3 class="frame-title">真人對鏡拍攝（免錄屏）</h3>
+                    <p class="frame-summary">只需直向對鏡頭講 60 秒；講錯停 2 秒重講，官方網頁素材全由程式自動擷取。</p>
+                  </div>
+                  <div class="frame-bottom">
+                    <span class="frame-cmd">零錄屏原片</span>
+                    <span class="frame-cta">查看詳情 →</span>
+                  </div>
+                </button>
+
+                <button class="film-frame wave-3" type="button" role="listitem" data-stage="2">
+                  <div class="frame-top">
+                    <span class="frame-code">03A · STEP 03</span>
+                    <span class="mono-chip">reels-video-editing</span>
+                  </div>
+                  <div class="frame-visual">
+                    <span class="frame-num-bg" aria-hidden="true">03</span>
+                    <div class="frame-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 7H20M4 17H20M8 7V17M16 7V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+                      </svg>
+                    </div>
+                    <h3 class="frame-title">自動剪接・去背・動畫・字幕</h3>
+                    <p class="frame-summary">Whisper 對位、DirectML GPU 去背換虛擬工作室、Remotion 60fps 與 −14 LUFS。</p>
+                  </div>
+                  <div class="frame-bottom">
+                    <span class="frame-cmd">指令：「剪片」</span>
+                    <span class="frame-cta">查看詳情 →</span>
+                  </div>
+                </button>
+
+                <button class="film-frame wave-4" type="button" role="listitem" data-stage="3">
+                  <div class="frame-top">
+                    <span class="frame-code">04A · STEP 04</span>
+                    <span class="mono-chip">OpenChat + API</span>
+                  </div>
+                  <div class="frame-visual">
+                    <span class="frame-num-bg" aria-hidden="true">04</span>
+                    <div class="frame-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 16V4M12 4L7 9M12 4L17 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4 17V18C4 19.1 4.9 20 6 20H18C19.1 20 20 19.1 20 18V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                      </svg>
+                    </div>
+                    <h3 class="frame-title">一句指令自動上傳 Instagram</h3>
+                    <p class="frame-summary">部署教學頁、排程 18:00 上架 IG，觀眾留言關鍵字即驗證追蹤並自動私訊送教學。</p>
+                  </div>
+                  <div class="frame-bottom">
+                    <span class="frame-cmd">指令：「批片上架」</span>
+                    <span class="frame-cta">查看詳情 →</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="film-stage-foot" id="filmStageFoot">
+            <span>點擊任一步驟開啟詳細介紹 · 繼續向下滾動探索指令模擬器與核心架構 ↓</span>
+          </div>
+        </div>
+
+        <!-- Layer 2 (Foreground → Zooms Past & Fades Out on Scroll): Autoflow-Style Centered Hero -->
+        <div class="hero-foreground" id="heroForeground">
+          <div class="hero-copy hero-centered">
+            <h1 class="hero-title hero-serif">
+              你只需對鏡頭講 60 秒，<br />
+              <span class="text-accent">由寫稿到 IG 上架全自動運作。</span>
+            </h1>
+
+            <p class="hero-desc">
+              為創作者與企業建立 <strong>Auto Cut</strong> AI 自動化製片流程，<br />
+              讓短影音產量<strong>不再受剪接與人手限制</strong>。
+            </p>
+
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <span class="metric-val">0 錄屏</span>
+                <span class="metric-label">只需真人對鏡口播</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">60 FPS</span>
+                <span class="metric-label">Remotion 程式化動畫</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-val">1 句指令</span>
+                <span class="metric-label">自動上架 IG + 私訊轉化</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Step Detail Modal (Opens when clicking any step frame) -->
+    <div class="frame-modal-backdrop" id="frameModal" hidden aria-modal="true" role="dialog" aria-labelledby="stageHeading">
+      <div class="frame-modal-dialog">
+        <div class="frame-modal-bar">
+          <div class="modal-step-pills" role="tablist" aria-label="切換製片步驟">
+            <button type="button" class="modal-pill" data-modal-stage="0">01 寫稿</button>
+            <button type="button" class="modal-pill" data-modal-stage="1">02 拍攝</button>
+            <button type="button" class="modal-pill" data-modal-stage="2">03 剪接動畫</button>
+            <button type="button" class="modal-pill" data-modal-stage="3">04 上架 IG</button>
+          </div>
+          <button type="button" class="modal-close-btn" id="frameModalClose" aria-label="關閉詳情">
+            <span>ESC</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="stage-panel modal-stage-panel" id="stagePanel">
+          <!-- Left: Details -->
+          <div class="stage-detail">
+            <div class="stage-meta">
+              <span class="stage-badge" id="stageBadge">SKILL · reels-script-set</span>
+              <span class="stage-trigger" id="stageTrigger">觸發指令：「出片」</span>
+            </div>
+
+            <h3 class="stage-heading" id="stageHeading">鎖定最新趨勢，用高流量公式產出可直接開拍的講稿</h3>
+            <p class="stage-lead" id="stageLead"></p>
+
+            <div class="division-grid">
+              <div class="division-box user-box">
+                <div class="division-label">用家只需做</div>
+                <p id="stageUserAction"></p>
+              </div>
+              <div class="division-box ai-box">
+                <div class="division-label">Auto Cut 自動執行</div>
+                <ul id="stageAiList"></ul>
+              </div>
+            </div>
+
+            <div class="tech-tags" id="stageTags"></div>
+          </div>
+
+          <!-- Right: Interactive Visual Mockup per Stage -->
+          <div class="stage-mockup" id="stageMockup" aria-live="polite"></div>
+        </div>
+
+        <div class="frame-modal-footer">
+          <button type="button" class="btn btn-sm btn-outline" id="modalPrevBtn">← 上一步</button>
+          <span class="mono-label" id="modalCounter">STEP 01 / 04</span>
+          <button type="button" class="btn btn-sm btn-primary" id="modalNextBtn">下一步 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Interactive Prompt-to-Publish Simulator -->
+    <section class="section section-alt" id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">INTERACTIVE COMMAND CONSOLE</span>
+          <h2 class="section-title">一句指令，驅動整條自動化產線</h2>
+          <p class="section-subtitle">
+            在實際操作中，你不需要記憶複雜參數。點擊下方任一真實指令，預覽 <strong>Auto Cut</strong> 在背景依序調用腳本、品管閘門與雲端部署的完整過程。
+          </p>
+        </div>
+
+        <div class="sim-wrapper">
+          <div class="sim-controls" role="group" aria-label="模擬指令選擇">
+            <button class="sim-btn active" data-cmd="script">
+              <span class="sim-step">STEP 1</span>
+              <span class="sim-cmd">「出片」</span>
+              <span class="sim-desc">搜集新訊・套用公式・盲聽審稿</span>
+            </button>
+            <button class="sim-btn" data-cmd="edit">
+              <span class="sim-step">STEP 2</span>
+              <span class="sim-cmd">「剪片：raw_talk.mp4」</span>
+              <span class="sim-desc">Whisper 對位・GPU 去背・Remotion 60fps</span>
+            </button>
+            <button class="sim-btn" data-cmd="publish">
+              <span class="sim-step">STEP 3</span>
+              <span class="sim-cmd">「今日有片上傳，批片上架」</span>
+              <span class="sim-desc">OpenChat 部署・教學頁・IG 排程發佈</span>
+            </button>
+          </div>
+
+          <div class="sim-terminal">
+            <div class="terminal-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mono-label" id="simTitle">AUTO CUT ORCHESTRATOR — reels-script-set</span>
+              <button class="replay-btn" id="simReplayBtn" type="button">重新播放</button>
+            </div>
+
+            <div class="terminal-prompt">
+              <span class="prompt-user">USER &gt;</span>
+              <span class="prompt-text" id="simPromptText">出片</span>
+            </div>
+
+            <div class="terminal-log" id="simLog" role="log" aria-live="polite"></div>
+
+            <div class="terminal-result" id="simResult"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Core Skills Architecture -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">MODULAR ARCHITECTURE</span>
+          <h2 class="section-title">三大核心 Skills ＋ 自動化發佈引擎</h2>
+          <p class="section-subtitle">
+            整套流程拆分為高內聚的獨立技能模組與交接記憶機制，支援 <code>Claude Code</code> 與 <code>Codex</code> 協作，大幅降低長對話 Token 消耗並確保每次輸出維持一致水準。
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skill 1 -->
+          <article class="skill-card">
+            <div class="skill-top">
+              <span class="skill-index">01</span>
+              <span class="mono-chip">reels-script-set</span>
+            </div>
+            <h3>高流量選題與寫稿系統</h3>
+            <p class="skill-summary">
+              不靠靈感硬寫，而是以數據與參考片骨架驅動。內建題材新鮮度檢查、大眾閘門評分、用戶改稿習慣學習與盲聽審稿關卡。
+            </p>
+            <ul class="skill-features">
+              <li>鎖定 14–30 日最新發佈，杜絕過時題材</li>
+              <li>自動對照高流量公式庫（T1–T15）與 3 秒 Hook 規範</li>
+              <li>區分「流量片」與「轉化片」敘事結構</li>
+              <li>獨立盲聽 Agent 驗證，確認無邏輯斷層才交稿</li>
+            </ul>
+            <div class="skill-tools">
+              <code>script_gate.py</code>
+              <code>hook_check.py</code>
+              <code>公式庫.md</code>
+            </div>
+          </article>
+
+          <!-- Skill 2 -->
+          <article class="skill-card featured">
+            <div class="skill-top">
+              <span class="skill-index">02</span>
+              <span class="mono-chip">reels-video-editing</span>
+            </div>
+            <h3>Remotion 全自動剪接與視覺工廠</h3>
+            <p class="skill-summary">
+              將一段普通對鏡原片，全自動轉化為 60fps 專業短影音。結合響度剪口、GPU 虛擬攝影棚、真實網頁動態素材與廣播級混音。
+            </p>
+            <ul class="skill-features">
+              <li>1× 原聲響度精準剪停頓與重講，絕不切字</li>
+              <li><code>DirectML</code> GPU 加速 <code>RVM</code> 去背，秒換專屬虛擬工作室</li>
+              <li>自動擷取 2× 官方網頁截圖並程式化推近特寫</li>
+              <li>每句靜止格預檢（<code>keyframes.jpg</code>）批核後才正式 Render</li>
+              <li>口語粵語 <code>BoxCaption</code> 逐詞字幕 + <code>QTRP</code> 節奏音效</li>
+            </ul>
+            <div class="skill-tools">
+              <code>run_all.py</code>
+              <code>vbg.py</code>
+              <code>Remotion 4</code>
+              <code>master.py</code>
+            </div>
+          </article>
+
+          <!-- Skill 3 -->
+          <article class="skill-card">
+            <div class="skill-top">
+              <span class="skill-index">03</span>
+              <span class="mono-chip">reels-dm-notes + OpenChat</span>
+            </div>
+            <h3>教學交付、IG 排程與私訊轉化閉環</h3>
+            <p class="skill-summary">
+              出片不只是發佈影片，更是一套完整獲客漏斗。自動產出圖文教學與關鍵字活動，讓每條 Reel 都能全天候自動漲粉與送出交付物。
+            </p>
+            <ul class="skill-features">
+              <li>自動生成圖文並茂 HTML / PDF 步驟教學（附一鍵複製 Prompt）</li>
+              <li><code>Cloudflare Workers</code> 部署 <code>OpenChat</code> 留言關鍵字活動</li>
+              <li>透過 <code>Meta Graph API</code> 自動上傳並於 18:00 準時公開</li>
+              <li>觀眾留言關鍵字 → 驗證已 Follow → 即時自動私訊發送教學</li>
+            </ul>
+            <div class="skill-tools">
+              <code>html2pdf.py</code>
+              <code>publish.mjs</code>
+              <code>Cloudflare KV</code>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Engineering Standards & Quality Gates -->
+    <section class="section section-alt" id="standards">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">MEASURED, NEVER GUESSED</span>
+          <h2 class="section-title">用數據與工具量度，絕不靠感覺剪片</h2>
+          <p class="section-subtitle">
+            Auto Cut 將每一次實戰教訓固化為自動化檢查閘門（Quality Gates）。任何一項硬指標未達標，系統便會自動攔截並修正，確保每一條成品均達專業發佈級別。
+          </p>
+        </div>
+
+        <div class="standards-grid">
+          <div class="std-card">
+            <div class="std-value">−14 LUFS</div>
+            <div class="std-title">廣播級母帶混音</div>
+            <p>獨立人聲優化（<code>v3clear</code>）對齊 −16 LUFS，成品母帶精準鎖定 −14 LUFS、真峰 ≤ −1.5 dBTP，消除忽大忽細與爆音。</p>
+          </div>
+
+          <div class="std-card">
+            <div class="std-value">60 FPS</div>
+            <div class="std-title">零殘影順滑動態</div>
+            <p>加速採用 <code>framerate</code> 混合補格配合 <code>deghost.py</code>，出片前必跑 <code>judder.py</code> 檢查跳動指數（≤ 0.20），杜絕卡頓與凍格。</p>
+          </div>
+
+          <div class="std-card">
+            <div class="std-value">MediaPipe</div>
+            <div class="std-title">AI 精選封面神情</div>
+            <p>絕不盲目輸入秒數截圖。<code>pick_frame.py</code> 結合人臉與手部偵測模型，自動篩選出雙眼有神、望向鏡頭、嘴部閉合且無手遮擋的最佳格。</p>
+          </div>
+
+          <div class="std-card">
+            <div class="std-value">6.2 字/秒</div>
+            <div class="std-title">黃金語速自適應</div>
+            <p>自動計算 1× 原片語速並平滑微調至 1.00–1.30× 區間，同時同步更新逐詞字幕時間軸與音效落拍點，節奏緊湊自然。</p>
+          </div>
+
+          <div class="std-card">
+            <div class="std-value">Keyframes</div>
+            <div class="std-title">渲染前逐句預檢</div>
+            <p>正式 Render 前先輸出每句 60% 時間點的靜止格總覽圖（約 1.5 分鐘），確認字幕不遮臉、排版無誤才啟動全片渲染，零算力浪費。</p>
+          </div>
+
+          <div class="std-card">
+            <div class="std-value">Zero Leak</div>
+            <div class="std-title">安全隔離與可控授權</div>
+            <p>所有憑證與權杖與 Skills 完全隔離，公開發佈與排程必須經過用家明確批核指令才執行，兼顧全自動化與帳號安全。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Comparison -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">WORKFLOW COMPARISON</span>
+          <h2 class="section-title">傳統短影音製作 vs Auto Cut</h2>
+          <p class="section-subtitle">
+            將原本需要數小時甚至跨日完成的多工流程，濃縮為「選題 → 對鏡拍 60 秒 → 批核上架」三個極簡動作。
+          </p>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>製作環節</th>
+                <th>傳統人手流程</th>
+                <th class="col-highlight">Auto Cut 技能組</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>選題與寫稿</strong></td>
+                <td>手動刷新聞、憑感覺寫稿，容易踩中過時題材或乏味開場</td>
+                <td class="col-highlight">一句「出片」自動查證近 14–30 日新訊，套用高流量骨架並經盲聽審核</td>
+              </tr>
+              <tr>
+                <td><strong>拍攝與素材</strong></td>
+                <td>需要同時對鏡拍攝、錄製電腦螢幕、手動截圖及整理素材</td>
+                <td class="col-highlight"><strong>零錄屏</strong>：只需對鏡講話；網頁素材由 <code>grab.py</code> 2× 高清自動擷取</td>
+              </tr>
+              <tr>
+                <td><strong>剪接與字幕</strong></td>
+                <td>逐格剪走停頓與 NG、人手校對粵語字幕、手動對齊動畫與音效</td>
+                <td class="col-highlight">響度精準剪口 + 重講偵測 + <code>RVM</code> GPU 去背 + <code>Remotion</code> 60fps 全自動渲染</td>
+              </tr>
+              <tr>
+                <td><strong>品質檢查</strong></td>
+                <td>靠肉眼反覆重看，常出現漏字、音量不均、封面眨眼或畫面凍格</td>
+                <td class="col-highlight"><code>gate.py</code> / <code>audit.py</code> / <code>judder.py</code> / <code>pick_frame.py</code> 多重數據閘門自動把關</td>
+              </tr>
+              <tr>
+                <td><strong>上架與轉化</strong></td>
+                <td>手動傳片到手機、打文案、設封面、寫教學 PDF 並逐個人手回覆私訊</td>
+                <td class="col-highlight">一句指令自動部署教學頁、排程 18:00 上傳 Instagram 並啟動關鍵字追蹤私訊</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-content">
+            <span class="section-kicker">READY TO AUTOMATE</span>
+            <h2>把時間留給創作與業務，把製片交給 Auto Cut</h2>
+            <p>
+              完整支援 Windows 本機環境（Node.js 24 · Python 3.12 · FFmpeg · GPU DirectML），開箱即可搭配 <code>Claude Code</code> 或 <code>Codex</code> 運行，快速客製化屬於你自己的品牌虛擬攝影棚與業務腳本。
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a href="#workflow" class="btn btn-primary">重溫 4 步製片流程</a>
+            <a href="#simulator" class="btn btn-outline">再試一句指令模擬</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">AUTO CUT</span>
+        <span class="footer-sep">·</span>
+        <span>AI Reels 全自動製片技能組</span>
+      </div>
+      <div class="footer-meta">
+        <span>Built with Remotion · Whisper · RVM · OpenChat</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
