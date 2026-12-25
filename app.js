@@ -297,47 +297,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const scrolled = Math.min(Math.max(-rect.top, 0), scrollable);
     const p = scrolled / scrollable; // 0.0 (top) -> 1.0 (fully arrived at wavy 4-step pipeline)
 
-    // Phase 1 (0.0 -> 0.40): Hero title scales gently past the camera and fades out
-    const heroFade = Math.max(0, 1 - p * 2.7);
-    const heroScale = 1 + p * 0.28;
-    heroForeground.style.opacity = heroFade.toFixed(3);
-    heroForeground.style.transform = `scale(${heroScale.toFixed(4)})`;
-    heroForeground.style.pointerEvents = heroFade < 0.08 ? "none" : "auto";
+    // Phase 1: As soon as user starts scrolling down (p >= 0.04), Hero text cleanly disappears (no slow blurry fade)
+    const hideHero = p >= 0.04;
+    heroForeground.classList.toggle("is-hidden", hideHero);
 
-    if (scrollCue) {
-      scrollCue.style.opacity = Math.max(0, 0.8 - p * 6).toFixed(3);
-    }
-
-    // Phase 1 & 2 (0.0 -> 0.62): AI Multi-Cursor Video Editor ZOOMS INWARD toward camera,
-    // briefly brightens as you dive into the editing screen, then dissolves cleanly
+    // Phase 2 (0.04 -> 0.48): AI Multi-Cursor Video Editor is 100% CRISP & CLEAR (opacity 1, zero blur),
+    // gently zooming in while user watches the AI cursors editing.
+    // Phase 3 (0.48 -> 0.68): Editor zooms forward and exits cleanly into the next stage.
     if (aiEditorBg) {
-      const diveP = Math.min(1, p / 0.62);
-      const diveEase = diveP * diveP * (3 - 2 * diveP);
-      const editorScale = 1 + diveEase * 0.72; // 1.0 -> 1.72 deep zoom-in
-
-      let editorOpacity;
-      if (p < 0.26) {
-        editorOpacity = 0.44 + (p / 0.26) * 0.34;
+      if (!hideHero) {
+        aiEditorBg.style.opacity = "0.46";
+        aiEditorBg.style.transform = "scale(1)";
+        aiEditorBg.style.filter = "none";
+      } else if (p <= 0.48) {
+        const watchP = (p - 0.04) / 0.44; // 0 -> 1 across the clear showcase zone
+        const editorScale = 1 + watchP * 0.14; // subtle crisp zoom 1.00 -> 1.14
+        aiEditorBg.style.opacity = "1";
+        aiEditorBg.style.transform = `scale(${editorScale.toFixed(4)})`;
+        aiEditorBg.style.filter = "none";
       } else {
-        editorOpacity = Math.max(0, 0.78 * (1 - (p - 0.26) / 0.34));
+        const exitP = Math.min(1, (p - 0.48) / 0.22); // 0 -> 1 exit zoom
+        const easeExit = exitP * exitP;
+        const editorScale = 1.14 + easeExit * 0.56; // 1.14 -> 1.70
+        const editorOpacity = Math.max(0, 1 - exitP * 1.15);
+        aiEditorBg.style.opacity = editorOpacity.toFixed(3);
+        aiEditorBg.style.transform = `scale(${editorScale.toFixed(4)})`;
+        aiEditorBg.style.filter = "none";
       }
-      const editorBlur = p > 0.34 ? ((p - 0.34) / 0.28) * 6 : 0;
-
-      aiEditorBg.style.transform = `scale(${editorScale.toFixed(4)})`;
-      aiEditorBg.style.opacity = editorOpacity.toFixed(3);
-      aiEditorBg.style.filter = editorBlur < 0.1 ? "none" : `blur(${editorBlur.toFixed(2)}px)`;
     }
 
-    // Phase 3 (0.42 -> 0.88): Wavy 4-Step Pipeline emerges from behind and zooms cleanly to 1.0
-    const revealP = Math.min(1, Math.max(0, (p - 0.42) / 0.46));
+    // Phase 4 (0.56 -> 0.90): Next stage (35mm Canister + Wavy 4-Step Pipeline) zooms cleanly into full focus
+    const revealP = Math.min(1, Math.max(0, (p - 0.56) / 0.34));
     const easeOut = 1 - Math.pow(1 - revealP, 3);
-    const filmScale = 0.76 + easeOut * 0.24;
+    const filmScale = 0.8 + easeOut * 0.2;
     const filmOpacity = easeOut;
-    const filmBlur = Math.max(0, 3 * (1 - easeOut));
 
     filmBgLayer.style.transform = `scale(${filmScale.toFixed(4)})`;
     filmBgLayer.style.opacity = filmOpacity.toFixed(3);
-    filmBgLayer.style.filter = filmBlur < 0.05 ? "none" : `blur(${filmBlur.toFixed(2)}px)`;
+    filmBgLayer.style.filter = "none";
 
     const isFocused = revealP > 0.55;
     filmBgLayer.classList.toggle("interactive", isFocused);
