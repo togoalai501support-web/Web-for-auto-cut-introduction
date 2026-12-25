@@ -194,46 +194,6 @@ const STAGES = [
   }
 ];
 
-const SIMULATIONS = {
-  script: {
-    title: "AUTO CUT — 自動選題與寫稿",
-    prompt: "出片",
-    logs: [
-      { tag: "[搜集資料]", text: "自動掃描近兩週最新熱門發佈與實用案例，過濾過時舊聞..." },
-      { tag: "[篩選題材]", text: "鎖定觀眾最想睇、最易明嘅 <strong>3 個高潛力題材</strong>" },
-      { tag: "[設計開場]", text: "打造首 3 秒吸睛開場白，直接講出最吸引結果..." },
-      { tag: "[品質試聽]", text: "完成資料核實與模擬陌生人試聽檢查... <strong>3/3 全部過關</strong>" }
-    ],
-    resultText: "已為你準備好 3 份不同題材嘅完整口播講稿，揀好即刻開拍。",
-    resultPill: "講稿就緒"
-  },
-  edit: {
-    title: "AUTO CUT — 全自動後期剪接",
-    prompt: "剪片：原片檔案",
-    logs: [
-      { tag: "[精準剪口]", text: "自動剪走多餘停頓與講錯重講片段，保留最順暢口播..." },
-      { tag: "[黃金語速]", text: "自然微調至明快觀看節奏，同步對齊每一粒粵語字幕" },
-      { tag: "[虛擬背景]", text: "秒速換上你的專屬虛擬攝影棚，並自動配齊高清特寫畫面" },
-      { tag: "[動態成片]", text: "加入 <strong>60 FPS</strong> 流暢動態視覺、節奏配樂與清晰廣播級人聲" },
-      { tag: "[自動品管]", text: "完成全片預檢、聲音核對與最佳封面表情挑選 → <strong>全部通過</strong>" }
-    ],
-    resultText: "成品影片、精選封面、IG 文案與步驟教學已全部備妥，等你批核上架。",
-    resultPill: "成片就緒"
-  },
-  publish: {
-    title: "AUTO CUT — 自動上架與私訊轉化",
-    prompt: "今日有片上傳，批片上架",
-    logs: [
-      { tag: "[教學上線]", text: "自動整理圖文步驟教學頁並發佈上線 ✓" },
-      { tag: "[私訊設定]", text: "自動綁定影片專屬留言關鍵字與「追蹤後送教學」規則 ✓" },
-      { tag: "[排程上傳]", text: "已自動上傳高清影片、精選封面與完整貼文文案至 Instagram" },
-      { tag: "[準時發佈]", text: "已排程 <strong>今日 18:00</strong> 準時公開，留言自動吸粉轉化已待命" }
-    ],
-    resultText: "全程零手動上傳！影片將於 18:00 準時公開，24 小時自動覆留言、漲粉並送出教學。",
-    resultPill: "已排程 18:00"
-  }
-};
-
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Mobile Drawer Toggle
   const menuBtn = document.getElementById("mobileMenuBtn");
@@ -457,65 +417,4 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   renderStage(0);
-
-  // 4. Interactive Command Simulator
-  const simBtns = document.querySelectorAll(".sim-btn");
-  const simTitle = document.getElementById("simTitle");
-  const simPromptText = document.getElementById("simPromptText");
-  const simLog = document.getElementById("simLog");
-  const simResult = document.getElementById("simResult");
-  const simReplayBtn = document.getElementById("simReplayBtn");
-
-  let activeCmd = "script";
-  let simTimeouts = [];
-
-  function clearSimTimers() {
-    simTimeouts.forEach((id) => clearTimeout(id));
-    simTimeouts = [];
-  }
-
-  function runSimulation(cmdKey) {
-    const sim = SIMULATIONS[cmdKey];
-    if (!sim) return;
-
-    activeCmd = cmdKey;
-    clearSimTimers();
-
-    simBtns.forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.cmd === cmdKey);
-    });
-
-    simTitle.textContent = sim.title;
-    simPromptText.textContent = sim.prompt;
-    simLog.innerHTML = "";
-    simResult.innerHTML = `<span style="color: var(--text-muted)">執行自動化流程中...</span>`;
-
-    sim.logs.forEach((entry, i) => {
-      const id = setTimeout(() => {
-        const line = document.createElement("div");
-        line.className = "log-line";
-        line.innerHTML = `<span class="log-tag">${entry.tag}</span><span class="log-text">${entry.text}</span>`;
-        simLog.appendChild(line);
-      }, i * 320);
-      simTimeouts.push(id);
-    });
-
-    const endId = setTimeout(() => {
-      simResult.innerHTML = `
-        <span>${sim.resultText}</span>
-        <span class="result-pill">${sim.resultPill}</span>
-      `;
-    }, sim.logs.length * 320 + 180);
-    simTimeouts.push(endId);
-  }
-
-  simBtns.forEach((btn) => {
-    btn.addEventListener("click", () => runSimulation(btn.dataset.cmd));
-  });
-
-  if (simReplayBtn) {
-    simReplayBtn.addEventListener("click", () => runSimulation(activeCmd));
-  }
-
-  runSimulation("script");
 });

@@ -45,14 +45,13 @@
 
       <nav class="nav-links" aria-label="主導覽">
         <a href="#workflow">製片全流程</a>
-        <a href="#simulator">一句指令模擬</a>
         <a href="#skills">核心效果</a>
         <a href="#standards">成片質素</a>
         <a href="#compare">效率對比</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#simulator" class="btn btn-sm btn-primary">體驗指令流</a>
+        <a href="#workflow" class="btn btn-sm btn-primary">查看製片流程</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="開啟選單" aria-expanded="false">
           <span></span>
           <span></span>
@@ -63,7 +62,6 @@
     <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <a href="#workflow">製片全流程</a>
-      <a href="#simulator">一句指令模擬</a>
       <a href="#skills">核心效果</a>
       <a href="#standards">成片質素</a>
       <a href="#compare">效率對比</a>
@@ -273,7 +271,7 @@
         <div class="film-bg-layer" id="filmBgLayer">
           <div class="film-stage-head" id="filmStageHead">
             <span class="section-kicker">4-STEP PRODUCTION PIPELINE</span>
-            <h2>點擊任意步驟，檢視完整製片細節</h2>
+            <h2>一句指令，驅動整條自動化產線</h2>
           </div>
 
           <!-- Unrolled Wavy Strip emerging from a 35mm Canister on the Left -->
@@ -429,7 +427,7 @@
           </div>
 
           <div class="film-stage-foot" id="filmStageFoot">
-            <span>點擊任一步驟開啟詳細介紹 · 繼續向下滾動探索指令模擬器與核心架構 ↓</span>
+            <span>點擊任一步驟開啟詳細介紹 · 繼續向下滾動探索核心效果與成片質素 ↓</span>
           </div>
         </div>
 
@@ -520,58 +518,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Section 2: Interactive Prompt-to-Publish Simulator -->
-    <section class="section section-alt" id="simulator">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">INTERACTIVE COMMAND CONSOLE</span>
-          <h2 class="section-title">一句指令，驅動整條自動化產線</h2>
-          <p class="section-subtitle">
-            在實際操作中，你不需要記憶複雜參數。點擊下方任一真實指令，預覽 <strong>Auto Cut</strong> 在背景依序調用腳本、品管閘門與雲端部署的完整過程。
-          </p>
-        </div>
-
-        <div class="sim-wrapper">
-          <div class="sim-controls" role="group" aria-label="模擬指令選擇">
-            <button class="sim-btn active" data-cmd="script">
-              <span class="sim-step">STEP 1</span>
-              <span class="sim-cmd">「出片」</span>
-              <span class="sim-desc">搜集新訊・設計開場・交出三份講稿</span>
-            </button>
-            <button class="sim-btn" data-cmd="edit">
-              <span class="sim-step">STEP 2</span>
-              <span class="sim-cmd">「剪片：原片檔案」</span>
-              <span class="sim-desc">自動剪口・虛擬攝影棚・動態字幕</span>
-            </button>
-            <button class="sim-btn" data-cmd="publish">
-              <span class="sim-step">STEP 3</span>
-              <span class="sim-cmd">「今日有片上傳，批片上架」</span>
-              <span class="sim-desc">生成教學・排程上架 IG・自動私訊</span>
-            </button>
-          </div>
-
-          <div class="sim-terminal">
-            <div class="terminal-bar">
-              <div class="window-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="mono-label" id="simTitle">AUTO CUT — 自動化出片模擬</span>
-              <button class="replay-btn" id="simReplayBtn" type="button">重新播放</button>
-            </div>
-
-            <div class="terminal-prompt">
-              <span class="prompt-user">USER &gt;</span>
-              <span class="prompt-text" id="simPromptText">出片</span>
-            </div>
-
-            <div class="terminal-log" id="simLog" role="log" aria-live="polite"></div>
-
-            <div class="terminal-result" id="simResult"></div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Section 3: Core Outcomes -->
     <section class="section" id="skills">
@@ -774,7 +720,6 @@
           </div>
           <div class="cta-actions">
             <a href="#workflow" class="btn btn-primary">重溫 4 步製片流程</a>
-            <a href="#simulator" class="btn btn-outline">再試一句指令模擬</a>
           </div>
         </div>
       </div>
