@@ -268,12 +268,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function scrollToFilmZoomed() {
     if (!cinemaStage) return;
-    if (window.innerWidth <= 980) {
-      filmBgLayer?.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
     const stageTop = cinemaStage.offsetTop;
-    const maxScroll = cinemaStage.offsetHeight - (window.innerHeight - 70);
+    const navH = window.innerWidth <= 680 ? 60 : 70;
+    const maxScroll = Math.max(1, cinemaStage.offsetHeight - (window.innerHeight - navH));
     window.scrollTo({
       top: stageTop + maxScroll * 0.94,
       behavior: "smooth"
@@ -294,17 +291,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateCinemaZoom() {
     if (!cinemaStage || !heroForeground || !filmBgLayer) return;
 
-    // On mobile/tablet stacked layout, keep everything cleanly visible without sticky transform
-    if (window.innerWidth <= 980) {
-      heroForeground.style.transform = "";
-      heroForeground.style.opacity = "";
-      heroForeground.style.pointerEvents = "";
-      filmBgLayer.classList.add("interactive");
-      return;
-    }
-
     const rect = cinemaStage.getBoundingClientRect();
-    const scrollable = Math.max(1, cinemaStage.offsetHeight - (window.innerHeight - 70));
+    const navH = window.innerWidth <= 680 ? 60 : 70;
+    const scrollable = Math.max(1, cinemaStage.offsetHeight - (window.innerHeight - navH));
     const scrolled = Math.min(Math.max(-rect.top, 0), scrollable);
     const p = scrolled / scrollable; // 0.0 (top) -> 1.0 (fully arrived at wavy 4-step pipeline)
 
@@ -328,10 +317,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       let editorOpacity;
       if (p < 0.26) {
-        // Brightens slightly as Hero fades out so user clearly sees AI cursors editing
         editorOpacity = 0.44 + (p / 0.26) * 0.34;
       } else {
-        // Fades out smoothly as camera flies through the editing screen
         editorOpacity = Math.max(0, 0.78 * (1 - (p - 0.26) / 0.34));
       }
       const editorBlur = p > 0.34 ? ((p - 0.34) / 0.28) * 6 : 0;
@@ -341,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
       aiEditorBg.style.filter = editorBlur < 0.1 ? "none" : `blur(${editorBlur.toFixed(2)}px)`;
     }
 
-    // Phase 3 (0.44 -> 0.92): Wavy 4-Step Pipeline emerges from behind and zooms cleanly to 1.0
+    // Phase 3 (0.42 -> 0.88): Wavy 4-Step Pipeline emerges from behind and zooms cleanly to 1.0
     const revealP = Math.min(1, Math.max(0, (p - 0.42) / 0.46));
     const easeOut = 1 - Math.pow(1 - revealP, 3);
     const filmScale = 0.76 + easeOut * 0.24;

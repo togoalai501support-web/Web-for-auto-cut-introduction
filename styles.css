@@ -2383,81 +2383,80 @@ code {
 /* ==========================================================================
    Responsive
    ========================================================================== */
+/* ==========================================================================
+   Responsive — Preserve Full Desktop Experience (Spotlights, 10 AI Cursors,
+   Scroll-Zoom Dive, 35mm Canister & Wavy 4-Step Ribbon) on Tablets & Phones
+   ========================================================================== */
 @media (max-width: 980px) {
   .cinema-stage {
-    height: auto;
-  }
-
-  .cinema-sticky {
-    position: relative;
-    top: 0;
-    height: auto;
-    flex-direction: column;
-    overflow: visible;
-  }
-
-  .hero-foreground {
-    min-height: 72vh;
-    padding: 64px 20px 44px;
-    background: none;
+    height: 250vh;
   }
 
   .ai-editor-bg {
-    display: none;
+    padding: 16px;
   }
 
-  .scroll-cue {
-    display: none;
+  .nle-shell {
+    height: min(72vh, 560px);
   }
 
+  .nle-middle {
+    grid-template-columns: 160px 1fr 165px;
+  }
+
+  .nle-project-name {
+    font-size: 0.62rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 240px;
+  }
+
+  /* Keep the full 35mm Canister + Wavy S-Curve 4-Frame Ribbon intact with smooth horizontal touch swipe */
   .film-bg-layer {
-    position: relative;
-    inset: auto;
-    transform: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-    pointer-events: auto;
-    padding: 20px 20px 64px;
+    padding: 16px 0;
   }
 
   .film-stage-head,
   .film-stage-foot {
-    opacity: 1;
-    transform: none;
+    padding: 0 20px;
   }
 
   .film-assembly {
-    flex-direction: column;
-    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 20px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--c-accent-rgb), 0.45) transparent;
   }
 
   .film-canister {
-    display: none;
+    width: 96px;
+    margin-right: -12px;
+  }
+
+  .canister-cap {
+    width: 96px;
+    height: 15px;
+  }
+
+  .canister-body {
+    width: 88px;
+    height: 256px;
   }
 
   .wavy-filmstrip {
-    width: 100%;
-    padding: 24px 0;
-  }
-
-  .wavy-film-svg {
-    display: none;
-  }
-
-  .film-frame.wave-1,
-  .film-frame.wave-2,
-  .film-frame.wave-3,
-  .film-frame.wave-4 {
-    transform: none;
+    flex: 0 0 840px;
+    width: 840px;
+    padding: 76px 24px 76px 28px;
   }
 
   .stage-panel,
   .sim-wrapper {
     grid-template-columns: 1fr;
-  }
-
-  .film-frames-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .skills-grid,
@@ -2477,6 +2476,10 @@ code {
 }
 
 @media (max-width: 680px) {
+  .nav-inner {
+    height: 60px;
+  }
+
   .nav-links,
   .nav-actions .btn {
     display: none;
@@ -2486,25 +2489,216 @@ code {
     display: flex;
   }
 
-  .section {
-    padding: 68px 0;
+  .ceiling-led-strip {
+    top: 60px;
   }
 
-  .film-frames-grid {
-    grid-template-columns: 1fr;
+  .spotlight {
+    top: 56px;
+    width: 240px;
+    height: 68vh;
   }
 
-  .film-frame {
-    min-height: 190px;
+  .spot-left { left: 12%; }
+  .spot-center { left: 50%; width: 300px; height: 74vh; }
+  .spot-right { left: 88%; }
+
+  .cinema-stage {
+    height: 240vh;
   }
 
-  .film-edge-code span:last-child {
+  .cinema-sticky {
+    top: 60px;
+    height: calc(100vh - 60px);
+  }
+
+  /* Keep the Live 10-AI-Cursor NLE Editor clearly visible & energetic on phone screens */
+  .ai-editor-bg {
+    padding: 10px;
+  }
+
+  .nle-shell {
+    height: min(74vh, 520px);
+    border-radius: 12px;
+  }
+
+  .nle-topbar {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 0.58rem;
+  }
+
+  .nle-project-name {
     display: none;
   }
 
+  .nle-status-pills span {
+    font-size: 0.56rem;
+    padding: 1px 6px;
+  }
+
+  .nle-middle {
+    grid-template-columns: 1fr 122px;
+  }
+
+  .nle-left {
+    display: none;
+  }
+
+  .nle-panel {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .nle-canvas-916 {
+    max-height: 210px;
+    padding: 10px 8px;
+  }
+
+  .nle-preview-figure {
+    width: 50px;
+    height: 58px;
+  }
+
+  .nle-preview-caption {
+    font-size: 0.56rem;
+  }
+
+  .nle-timeline {
+    height: 175px;
+    padding: 8px 10px 10px;
+    gap: 6px;
+  }
+
+  .nle-ruler {
+    padding-left: 58px;
+    font-size: 0.54rem;
+  }
+
+  .nle-track {
+    grid-template-columns: 52px 1fr;
+    gap: 6px;
+  }
+
+  .nle-track-name {
+    font-size: 0.54rem;
+  }
+
+  .nle-track-lane {
+    height: 24px;
+  }
+
+  .nle-seg {
+    font-size: 0.52rem;
+    padding: 0 4px;
+  }
+
+  .ai-cursor svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .cursor-tag {
+    margin-top: 9px;
+    font-size: 0.52rem;
+    padding: 1px 4px;
+  }
+
+  /* Centered Hero Typography tuned for phone */
+  .hero-foreground {
+    padding: 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.45rem);
+    margin-bottom: 16px;
+  }
+
+  .hero-desc {
+    font-size: 0.92rem;
+    margin-bottom: 24px;
+  }
+
   .hero-metrics {
+    gap: 18px;
     flex-wrap: wrap;
-    gap: 20px;
+  }
+
+  .metric-val {
+    font-size: 1.08rem;
+  }
+
+  .metric-label {
+    font-size: 0.74rem;
+  }
+
+  /* Wavy Filmstrip + 35mm Canister stays 100% authentic & swipeable on phone */
+  .film-stage-head {
+    margin-bottom: 12px;
+  }
+
+  .film-stage-head h2 {
+    font-size: 1.15rem;
+  }
+
+  .film-canister {
+    width: 82px;
+    margin-right: -10px;
+  }
+
+  .canister-spool {
+    width: 26px;
+    height: 16px;
+  }
+
+  .canister-cap {
+    width: 82px;
+    height: 13px;
+  }
+
+  .canister-body {
+    width: 74px;
+    height: 224px;
+  }
+
+  .canister-brand {
+    font-size: 0.64rem;
+  }
+
+  .canister-spec {
+    font-size: 0.86rem;
+  }
+
+  .canister-iso {
+    font-size: 0.52rem;
+  }
+
+  .wavy-filmstrip {
+    flex: 0 0 760px;
+    width: 760px;
+    padding: 68px 20px 68px 24px;
+  }
+
+  .film-frame {
+    min-height: 182px;
+    padding: 13px 14px;
+  }
+
+  .frame-title {
+    font-size: 0.92rem;
+  }
+
+  .frame-summary {
+    font-size: 0.76rem;
+  }
+
+  .film-stage-foot {
+    margin-top: 12px;
+    font-size: 0.68rem;
+  }
+
+  .section {
+    padding: 64px 0;
   }
 
   .skills-grid,
