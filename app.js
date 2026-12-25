@@ -194,6 +194,46 @@ const STAGES = [
   }
 ];
 
+const OUTCOMES = [
+  {
+    badge: "01 · 爆款內容力",
+    title: "隨時拎到最新、易明又吸睛嘅講稿",
+    summary: "告別諗題材頭痛同開場冇人睇。系統自動幫你追貼最新趨勢，轉化成觀眾一聽就明、想繼續睇落去嘅高流量口播稿。",
+    list: [
+      "永遠緊貼近兩週熱門新訊，唔會拍過時題材",
+      "頭 3 秒直接講出吸引結果，有效留住陌生觀眾",
+      "兼顧「高瀏覽流量片」與「精準搵客轉化片」",
+      "出稿前經過模擬陌生人試聽把關，邏輯清晰順口"
+    ],
+    tags: ["最新熱門題材", "3 秒強開場", "三選一即拍"]
+  },
+  {
+    badge: "02 · 專業級成片",
+    title: "60 秒普通原片，自動變身攝影棚大片",
+    summary: "喺屋企隨手拍一段講嘢片，系統自動幫你換成高級工作室背景、加上流暢動態視覺、口語粵語字幕同清晰人聲。",
+    list: [
+      "自動剪走停頓同講錯重講片段，絕不切走半個字",
+      "一鍵切換專屬虛擬攝影棚，唔使特登執房打燈",
+      "自動補齊高清實景畫面與重點特寫，全程零錄屏",
+      "正式出片前先睇一張全片預覽格，滿意先輸出",
+      "自然口語粵語動態字幕＋電影級順滑節奏配樂"
+    ],
+    tags: ["虛擬攝影棚", "60 FPS 流暢", "粵語動態字幕"]
+  },
+  {
+    badge: "03 · 自動漲粉轉化",
+    title: "一句指令準時上架，24 小時自動送教學吸粉",
+    summary: "唔止係出片，更幫你打通整條獲客漏斗。由精選封面、文案、圖文教學到私訊回覆，全天候自動幫你累積粉絲與潛在客戶。",
+    list: [
+      "自動產出圖文並茂步驟教學（附觀眾可一鍵複製 Prompt）",
+      "一句指令排程每日黃金時段（18:00）準時上架 Instagram",
+      "觀眾留言指定關鍵字，系統即時公開回覆並發送私訊",
+      "自動確認對方已 Follow 先送出教學，持續穩定漲粉"
+    ],
+    tags: ["定時自動上架", "追蹤驗證私訊", "自動送教學"]
+  }
+];
+
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Mobile Drawer Toggle
   const menuBtn = document.getElementById("mobileMenuBtn");
@@ -417,4 +457,93 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   renderStage(0);
+
+  // 4. Core Outcomes Vertical Stack -> Interactive Detail Modal
+  const outcomeBtns = document.querySelectorAll(".outcome-btn");
+  const outcomeModal = document.getElementById("outcomeModal");
+  const outcomeModalClose = document.getElementById("outcomeModalClose");
+  const outcomePills = document.querySelectorAll(".outcome-pill");
+  const outcomePrevBtn = document.getElementById("outcomePrevBtn");
+  const outcomeNextBtn = document.getElementById("outcomeNextBtn");
+  const outcomeCounter = document.getElementById("outcomeCounter");
+  const outcomeBadge = document.getElementById("outcomeBadge");
+  const outcomeModalTitle = document.getElementById("outcomeModalTitle");
+  const outcomeSummary = document.getElementById("outcomeSummary");
+  const outcomeList = document.getElementById("outcomeList");
+  const outcomeTags = document.getElementById("outcomeTags");
+
+  let currentOutcomeIndex = 0;
+
+  function renderOutcome(index) {
+    const item = OUTCOMES[index];
+    if (!item) return;
+    currentOutcomeIndex = index;
+
+    outcomeBtns.forEach((btn, i) => btn.classList.toggle("active", i === index));
+    outcomePills.forEach((pill, i) => pill.classList.toggle("active", i === index));
+
+    outcomeBadge.textContent = item.badge;
+    outcomeModalTitle.textContent = item.title;
+    outcomeSummary.textContent = item.summary;
+    outcomeList.innerHTML = item.list.map((li) => `<li>${li}</li>`).join("");
+    outcomeTags.innerHTML = item.tags.map((t) => `<span>${t}</span>`).join("");
+
+    if (outcomeCounter) {
+      outcomeCounter.textContent = `OUTCOME 0${index + 1} / 0${OUTCOMES.length}`;
+    }
+    if (outcomePrevBtn) {
+      outcomePrevBtn.disabled = index === 0;
+      outcomePrevBtn.style.opacity = index === 0 ? "0.4" : "1";
+    }
+    if (outcomeNextBtn) {
+      outcomeNextBtn.textContent = index === OUTCOMES.length - 1 ? "完成並關閉" : "下一項 →";
+    }
+  }
+
+  function openOutcomeModal(index) {
+    renderOutcome(index);
+    if (outcomeModal) {
+      outcomeModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeOutcomeModal() {
+    if (outcomeModal) {
+      outcomeModal.hidden = true;
+      document.body.style.overflow = "";
+    }
+  }
+
+  outcomeBtns.forEach((btn, i) => {
+    btn.addEventListener("click", () => openOutcomeModal(i));
+  });
+
+  outcomePills.forEach((pill, i) => {
+    pill.addEventListener("click", () => renderOutcome(i));
+  });
+
+  outcomeModalClose?.addEventListener("click", closeOutcomeModal);
+  outcomeModal?.addEventListener("click", (e) => {
+    if (e.target === outcomeModal) closeOutcomeModal();
+  });
+
+  outcomePrevBtn?.addEventListener("click", () => {
+    if (currentOutcomeIndex > 0) renderOutcome(currentOutcomeIndex - 1);
+  });
+
+  outcomeNextBtn?.addEventListener("click", () => {
+    if (currentOutcomeIndex < OUTCOMES.length - 1) {
+      renderOutcome(currentOutcomeIndex + 1);
+    } else {
+      closeOutcomeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!outcomeModal || outcomeModal.hidden) return;
+    if (e.key === "Escape") closeOutcomeModal();
+    if (e.key === "ArrowRight" && currentOutcomeIndex < OUTCOMES.length - 1) renderOutcome(currentOutcomeIndex + 1);
+    if (e.key === "ArrowLeft" && currentOutcomeIndex > 0) renderOutcome(currentOutcomeIndex - 1);
+  });
 });

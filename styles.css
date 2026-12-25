@@ -2133,43 +2133,128 @@ code {
 }
 
 /* ==========================================================================
-   Section 3: Skills Grid
+   Section 3: Core Outcomes (Left Intro + Right Vertical Interactive Stack)
    ========================================================================== */
-.skills-grid {
+.outcomes-split {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 56px;
+  align-items: center;
 }
 
-.skill-card {
-  padding: 28px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+.outcomes-left .section-title {
+  margin-bottom: 16px;
+}
+
+.outcomes-left .section-subtitle {
+  margin-bottom: 24px;
+}
+
+.outcomes-hint {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-accent);
+  background: var(--bg-accent-subtle);
+}
+
+.outcomes-hint .mono-label {
+  color: var(--c-accent);
+}
+
+.outcomes-stack {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: transform var(--transition), border-color var(--transition);
 }
 
-.skill-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-accent);
+.outcome-btn {
+  width: 100%;
+  text-align: left;
+  padding: 24px 26px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--c-light);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
 }
 
-.skill-card.featured {
+.outcome-btn.featured {
   border-color: var(--border-accent);
   background: linear-gradient(
-    180deg,
-    rgba(var(--c-accent-rgb), 0.08) 0%,
+    135deg,
+    rgba(var(--c-accent-rgb), 0.1) 0%,
     rgba(var(--c-light-rgb), 0.025) 100%
   );
 }
 
-.skill-top {
+.outcome-btn:hover,
+.outcome-btn.active {
+  transform: translateX(-6px);
+  border-color: var(--c-accent);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--c-accent-rgb), 0.14) 0%,
+    rgba(var(--c-dark-rgb), 0.85) 100%
+  );
+  box-shadow: 0 14px 36px rgba(var(--c-accent-rgb), 0.16);
+}
+
+.outcome-btn-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+}
+
+.outcome-btn-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.outcome-btn-body h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.outcome-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--c-accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+
+.outcome-btn:hover .outcome-arrow {
+  transform: translateX(4px);
+}
+
+.outcome-modal-dialog {
+  max-width: 720px;
+}
+
+.outcome-modal-body {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.outcome-modal-body .stage-heading {
+  margin-bottom: 0;
+}
+
+.outcome-modal-body .stage-lead {
+  margin-bottom: 4px;
 }
 
 .skill-index {
@@ -2177,48 +2262,6 @@ code {
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--c-accent);
-}
-
-.skill-card h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.skill-summary {
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-}
-
-.skill-features {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin-top: 4px;
-  flex: 1;
-}
-
-.skill-features li {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  padding-left: 16px;
-  position: relative;
-}
-
-.skill-features li::before {
-  content: "›";
-  position: absolute;
-  left: 0;
-  color: var(--c-accent);
-  font-weight: 700;
-}
-
-.skill-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-subtle);
 }
 
 /* ==========================================================================
@@ -2462,11 +2505,12 @@ code {
   }
 
   .stage-panel,
-  .sim-wrapper {
+  .sim-wrapper,
+  .outcomes-split {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 
-  .skills-grid,
   .standards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2708,10 +2752,23 @@ code {
     padding: 64px 0;
   }
 
-  .skills-grid,
   .standards-grid,
   .mock-phone-frame {
     grid-template-columns: 1fr;
+  }
+
+  .outcome-btn {
+    padding: 18px 20px;
+  }
+
+  .outcome-btn-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .outcome-modal-body {
+    padding: 20px;
   }
 
   .stage-panel {
