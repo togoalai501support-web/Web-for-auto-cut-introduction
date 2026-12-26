@@ -2305,6 +2305,50 @@ code {
 }
 
 /* ==========================================================================
+   Section 4.5: OpenChat Highlights
+   ========================================================================== */
+.openchat-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.oc-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.oc-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+}
+
+.oc-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--c-accent);
+}
+
+.oc-card h3 {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--c-light);
+}
+
+.oc-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
    Section 5: Comparison Table
    ========================================================================== */
 .compare-table-wrap {
@@ -2511,7 +2555,8 @@ code {
     gap: 28px;
   }
 
-  .standards-grid {
+  .standards-grid,
+  .openchat-highlights {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -2753,6 +2798,7 @@ code {
   }
 
   .standards-grid,
+  .openchat-highlights,
   .mock-phone-frame {
     grid-template-columns: 1fr;
   }
